@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About US - MZG Connect</title>
+    <title>About & Contact - MZG Connect</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -28,22 +28,22 @@
 
     <!-- Fixed Navigation Bar -->
     <header class="fixed top-0 inset-x-0 z-30 bg-white shadow-sm border-b border-slate-200">
-        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-            <a href="index.html" class="flex items-center gap-2 font-bold text-lg text-slate-900">
-                <img src="logo.png" alt="MZG Connect Logo" class="h-9 w-9 object-contain">
+        <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+            <a href="index.html" class="flex items-center gap-2 font-bold text-base sm:text-lg text-slate-900 shrink-0">
+                <img src="logo.png" alt="MZG Connect Logo" class="h-8 w-8 object-contain">
                 <span>MZG Connect</span>
             </a>
 
-            <nav class="flex items-center flex-nowrap gap-1.5 sm:gap-2 text-xs sm:text-sm overflow-x-auto">
-                <a href="index.html" class="whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-xl font-medium bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">All Businesses</a>
-                <a href="about.html" class="whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-xl font-medium bg-brandPrimary text-white shadow">About & Contact</a>
-                <a href="auth.html?mode=login" class="whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-xl font-medium bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">Login</a>
-                <a href="auth.html?mode=signup" class="whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-xl font-semibold bg-brandAccent text-slate-950 hover:opacity-95">Sign Up</a>
+            <nav aria-label="MZG Connect Pages" class="flex items-center justify-between md:justify-end flex-nowrap gap-1 sm:gap-2 text-[11px] sm:text-sm w-full md:w-auto">
+                <a href="index.html" class="whitespace-nowrap px-2 sm:px-3.5 py-1 sm:py-1.5 rounded-lg sm:rounded-xl font-medium bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">All Businesses</a>
+                <a href="about.html" class="whitespace-nowrap px-2 sm:px-3.5 py-1 sm:py-1.5 rounded-lg sm:rounded-xl font-medium bg-brandPrimary text-white shadow">About Us</a>
+                <a href="auth.html?mode=login" class="whitespace-nowrap px-2 sm:px-3.5 py-1 sm:py-1.5 rounded-lg sm:rounded-xl font-medium bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">Login</a>
+                <a href="auth.html?mode=signup" class="whitespace-nowrap px-2 sm:px-3.5 py-1 sm:py-1.5 rounded-lg sm:rounded-xl font-semibold bg-brandAccent text-slate-950 hover:opacity-95">Sign Up</a>
             </nav>
         </div>
     </header>
 
-    <main class="flex-grow max-w-5xl mx-auto px-4 pt-32 md:pt-24 pb-12 w-full space-y-8">
+    <main class="flex-grow max-w-5xl mx-auto px-4 pt-28 md:pt-24 pb-12 w-full space-y-8">
         <!-- About Section: 1. Picture -> 2. Text -->
         <section id="about-section" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
             <img src="mzabout.jpg" alt="About MZG Connect" class="w-full max-h-80 object-cover rounded-xl">
