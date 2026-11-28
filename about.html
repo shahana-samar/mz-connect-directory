@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About & Contact - MZG Connect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        whatsapp: '#25d366',
+                        whatsappDark: '#1ebe5d',
+                        brandPrimary: '#1e3a8a',
+                        brandAccent: '#f59e0b',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Fixed Navigation Bar -->
+    <header class="fixed top-0 inset-x-0 z-30 bg-white shadow-sm border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-2 font-bold text-lg text-slate-900">
+                <img src="logo.png" alt="MZG Connect Logo" class="h-9 w-9 object-contain">
+                <span>MZG Connect</span>
+            </a>
+
+            <nav class="flex items-center flex-wrap gap-2 text-sm">
+                <a href="index.html" class="px-3.5 py-1.5 rounded-xl font-medium bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">All Businesses</a>
+                <a href="about.html" class="px-3.5 py-1.5 rounded-xl font-medium bg-brandPrimary text-white shadow">About & Contact</a>
+                <a href="auth.html?mode=login" class="px-3.5 py-1.5 rounded-xl font-medium bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">Login</a>
+                <a href="auth.html?mode=signup" class="px-3.5 py-1.5 rounded-xl font-medium bg-brandAccent text-slate-950 font-semibold">Sign Up</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-5xl mx-auto px-4 pt-24 pb-12 w-full space-y-8">
+        <!-- About Section: 1. Picture -> 2. Text -->
+        <section id="about-section" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+            <img src="mzabout.jpg" alt="About MZG Connect" class="w-full max-h-80 object-cover rounded-xl">
+
+            <div>
+                <h1 class="text-2xl font-bold text-slate-900">About MZG Connect</h1>
+                <p class="text-slate-600 mt-3 leading-relaxed">
+                    MZG Connect helps local businesses in Muzaffargarh connect directly with customers via WhatsApp in one clean, easy-to-browse directory under Digital Muzaffargarh 2.0.
+                </p>
+            </div>
+        </section>
+
+        <!-- Contact Section: 3. WhatsApp Buttons -->
+        <section id="contact-section" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+            <h2 class="text-xl font-bold text-slate-900">Contact Us</h2>
+            <p class="text-sm text-slate-600 mt-1">
+                Apna business list karwane ya kisi madad ke liye hamari team se seedha WhatsApp par rabta karein:
+            </p>
+
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-4">
+                    <div>
+                        <h3 class="text-lg font-semibold text-slate-900">Shahana Samar</h3>
+                        <p class="text-sm text-slate-600 mt-1">Phone: 0307 1030577</p>
+                    </div>
+                    <a href="https://wa.me/923071030577?text=Hello%20Shahana%2C%20I%20want%20to%20connect%20regarding%20MZG%20Connect."
+                       target="_blank" rel="noopener noreferrer"
+                       class="w-full bg-whatsapp hover:bg-whatsappDark text-white font-semibold py-2.5 px-4 rounded-xl text-center text-sm transition-colors">
+                        WhatsApp Chat
+                    </a>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-4">
+                    <div>
+                        <h3 class="text-lg font-semibold text-slate-900">Sana</h3>
+                        <p class="text-sm text-slate-600 mt-1">Phone: 0307 6365756</p>
+                    </div>
+                    <a href="https://wa.me/923076365756?text=Hello%20Sana%2C%20I%20want%20to%20connect%20regarding%20MZG%20Connect."
+                       target="_blank" rel="noopener noreferrer"
+                       class="w-full bg-whatsapp hover:bg-whatsappDark text-white font-semibold py-2.5 px-4 rounded-xl text-center text-sm transition-colors">
+                        WhatsApp Chat
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
+```[cite: 2]
+
+Jab aap is code ko `about.html` mein save karke browser refresh karti hain, to kya `mzabout.jpg` text se pehle nazar aati hai aur neeche WhatsApp buttons theek dikhte hain?

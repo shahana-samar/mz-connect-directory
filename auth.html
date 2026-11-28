@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Sign Up - MZG Connect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandPrimary: '#1e3a8a',
+                        brandAccent: '#f59e0b',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-100 min-h-screen flex flex-col">
+
+    <!-- Fixed Top Bar -->
+    <header class="fixed top-0 inset-x-0 z-30 bg-white shadow-sm border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-2 font-bold text-lg text-slate-900">
+                <img src="logo.png" alt="MZG Connect Logo" class="h-9 w-9 object-contain">
+                <span>MZG Connect</span>
+            </a>
+            <div class="flex items-center gap-2 text-sm">
+                <a href="index.html" class="px-3.5 py-1.5 rounded-xl font-medium bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">All Businesses</a>
+                <a href="about.html" class="px-3.5 py-1.5 rounded-xl font-medium bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">About & Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center px-4 pt-20 pb-8">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-md border border-slate-200 p-6">
+            <div class="flex gap-2 mb-6 bg-slate-100 p-1 rounded-xl">
+                <button id="loginTab" type="button" class="w-1/2 py-2 rounded-lg font-semibold bg-brandPrimary text-white transition-colors">Login</button>
+                <button id="signupTab" type="button" class="w-1/2 py-2 rounded-lg font-semibold text-slate-700 transition-colors">Sign Up</button>
+            </div>
+
+            <form id="authForm" class="space-y-4">
+                <div id="nameField" class="hidden">
+                    <label for="nameInput" class="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
+                    <input id="nameInput" type="text" placeholder="Apna naam likhein"
+                           class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brandPrimary">
+                </div>
+
+                <div>
+                    <label for="contactInput" class="block text-sm font-medium text-slate-700 mb-1">Email or Phone</label>
+                    <input id="contactInput" type="text" required placeholder="example@mail.com ya 0300..."
+                           class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brandPrimary">
+                </div>
+
+                <div>
+                    <label for="passwordInput" class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+                    <input id="passwordInput" type="password" required placeholder="Password likhein"
+                           class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brandPrimary">
+                </div>
+
+                <button id="submitBtn" type="submit"
+                        class="w-full bg-brandPrimary hover:bg-blue-900 text-white py-2.5 rounded-xl font-semibold text-sm transition-colors">
+                    Login
+                </button>
+            </form>
+
+            <p id="statusMsg" class="mt-4 text-sm text-center font-medium text-slate-700"></p>
+        </div>
+    </main>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        let mode = params.get('mode') === 'signup' ? 'signup' : 'login';
+
+        const loginTab = document.getElementById('loginTab');
+        const signupTab = document.getElementById('signupTab');
+        const nameField = document.getElementById('nameField');
+        const nameInput = document.getElementById('nameInput');
+        const submitBtn = document.getElementById('submitBtn');
+        const statusMsg = document.getElementById('statusMsg');
+
+        function setMode(newMode) {
+            mode = newMode;
+            const isSignup = mode === 'signup';
+            nameField.classList.toggle('hidden', !isSignup);
+            nameInput.required = isSignup;
+            submitBtn.textContent = isSignup ? 'Create Account' : 'Login';
+            loginTab.className = `w-1/2 py-2 rounded-lg font-semibold transition-colors ${!isSignup ? 'bg-brandPrimary text-white' : 'text-slate-700'}`;
+            signupTab.className = `w-1/2 py-2 rounded-lg font-semibold transition-colors ${isSignup ? 'bg-brandPrimary text-white' : 'text-slate-700'}`;
+            statusMsg.textContent = '';
+        }
+
+        loginTab.addEventListener('click', () => setMode('login'));
+        signupTab.addEventListener('click', () => setMode('signup'));
+        setMode(mode);
+
+        document.getElementById('authForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = nameInput.value.trim();
+            const contact = document.getElementById('contactInput').value.trim();
+            const password = document.getElementById('passwordInput').value;
+            const users = JSON.parse(localStorage.getItem('mzg_users') || '[]');
+
+            if (mode === 'signup') {
+                if (users.some(u => u.contact === contact)) {
+                    statusMsg.textContent = 'Is email ya phone par account pehle se mojood hai.';
+                    return;
+                }
+                users.push({ name, contact, password });
+                localStorage.setItem('mzg_users', JSON.stringify(users));
+                statusMsg.textContent = 'Account ban gaya! Ab Login tab se login karein.';
+                setMode('login');
+                statusMsg.textContent = 'Account ban gaya! Ab apna email/phone aur password de kar login karein.';
+            } else {
+                const found = users.find(u => u.contact === contact && u.password === password);
+                if (found) {
+                    localStorage.setItem('mzg_active_user', JSON.stringify(found));
+                    statusMsg.textContent = `Khushamdeed, ${found.name}! Login kamyab raha.`;
+                } else {
+                    statusMsg.textContent = 'Ghalat details ya account mojood nahi hai.';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
