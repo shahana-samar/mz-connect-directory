@@ -61,11 +61,39 @@
 
     <!-- Main Container -->
     <main class="flex-grow max-w-6xl mx-auto px-4 pt-44 md:pt-32 pb-8 w-full">
-        <div class="mb-6 flex flex-wrap items-center justify-between gap-2">
-            <p class="text-xs sm:text-sm text-slate-500">Digital Muzaffargarh 2.0 — Empowering Local Businesses Online</p>
-            <div class="text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-full font-medium flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                10 Verified Local Businesses Listed
+        <!-- Hero Banner Section -->
+        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brandPrimary via-blue-900 to-slate-900 text-white shadow-md mb-8">
+            <!-- Optional Background Image (uses mzabout.jpg from your repo) -->
+            <img src="mzabout.jpg" alt="Muzaffargarh Local Businesses"
+                class="absolute inset-0 w-full h-full object-cover opacity-25 pointer-events-none"
+                onerror="this.style.display='none'">
+
+            <!-- Dark Overlay for Readability -->
+            <div class="relative z-10 px-6 py-10 sm:px-10 sm:py-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 bg-slate-950/40">
+                <div class="max-w-2xl space-y-3">
+                    <span class="inline-block text-xs font-semibold uppercase tracking-wider bg-brandAccent text-slate-950 px-3 py-1 rounded-full">
+                        Digital Muzaffargarh 2.0
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-bold leading-tight">
+                        Discover Trusted Local Businesses in Muzaffargarh
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                        Browse verified local shops, salons, gyms, schools, and service centers in one place—connect directly on WhatsApp and explore business updates.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 shrink-0">
+                    <a href="#businessGrid"
+                        class="px-5 py-2.5 rounded-xl bg-brandAccent hover:bg-amber-400 text-slate-950 font-semibold text-sm shadow transition-all">
+                        Explore Businesses
+                    </a>
+                    <a href="about.html"
+                        class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white font-medium text-sm border border-white/20 transition-all">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+        </section>
             </div>
         </div>
 
